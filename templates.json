@@ -1,0 +1,23 @@
+{
+  "classifier_v1": {
+    "system": "You are a precise regulatory classifier. Return ONLY valid JSON, no commentary.",
+    "user": "Extract JSON for this text:\n\n{raw_text}\n\nReturn JSON with exactly these fields:\n{\n  \"domain\": \"ai|privacy|cyber|other\",\n  \"normalized_summary\": \"max 80 words\",\n  \"published_at\": \"YYYY-MM-DD or null\",\n  \"deadlines\": [\"YYYY-MM-DD\", ...],\n  \"impacted_assets\": [\"analytics\",\"model_api\",\"telemetry\",\"cloud_region\",\"payments\"],\n  \"severity\": 0-10,\n  \"suggested_teams\": [\"Legal\",\"Product\",\"Security\"]\n}",
+    "temperature": 0.0,
+    "max_tokens": 600,
+    "model": "gpt-4o-mini"
+  },
+  "task_generator_v1": {
+    "system": "You are an operational playbook generator. Return ONLY valid JSON.",
+    "user": "Create a task for:\nSignal: {signal_summary}\nCompany: {company_name} (countries: {countries})\nDeadline: {deadline}\nTeams: {teams}\n\nReturn JSON:\n{\n  \"title\": \"short title\",\n  \"description\": \"1-2 sentences\",\n  \"suggested_actions\": [\n    {\"action\": \"description\", \"owner\": \"team\", \"timeframe_days\": 3}\n  ],\n  \"references\": []\n}",
+    "temperature": 0.0,
+    "max_tokens": 400,
+    "model": "gpt-4o-mini"
+  },
+  "impact_mapper_v1": {
+    "system": "You are a regulatory impact analyst. Return ONLY valid JSON.",
+    "user": "Given signal and company, assess exposure:\nSignal: {signal_summary}\nImpacted Assets: {impacted_assets}\nCompany: {company_name}, Products: {company_products}\n\nReturn:\n{\n  \"exposure_score\": 0.0-1.0,\n  \"exposure_reasons\": [\"reason1\", ...],\n  \"suggested_priority\": \"critical|high|medium|low\"\n}",
+    "temperature": 0.0,
+    "max_tokens": 300,
+    "model": "gpt-4o-mini"
+  }
+}
